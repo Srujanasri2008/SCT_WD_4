@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task Orbit</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+<header>
+  <div>
+    <h1>🚀 Task Orbit</h1>
+    <p>Organize your missions. Build momentum every day.</p>
+  </div>
+  <button id="themeToggle">🌙</button>
+</header>
+
+<section class="top-grid">
+  <div class="card stats">
+    <h3>Mission Stats</h3>
+    <div class="stat"><span>Total</span><strong id="totalCount">0</strong></div>
+    <div class="stat"><span>Completed</span><strong id="completedCount">0</strong></div>
+    <div class="stat"><span>Pending</span><strong id="pendingCount">0</strong></div>
+  </div>
+
+  <div class="card focus-card">
+    <h3>🎯 Today's Focus</h3>
+    <p id="focusTask">No upcoming missions yet.</p>
+  </div>
+
+  <div class="card progress-card">
+    <h3>Progress</h3>
+    <div class="ring">
+      <svg width="120" height="120">
+        <circle cx="60" cy="60" r="50"></circle>
+        <circle id="progressCircle" cx="60" cy="60" r="50"></circle>
+      </svg>
+      <div id="progressText">0%</div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section class="card form-card">
+  <h3>Add New Mission</h3>
+  <div class="form-grid">
+    <input id="taskInput" placeholder="Mission title">
+    <input id="dateInput" type="date">
+    <input id="timeInput" type="time">
+    <select id="priorityInput">
+      <option>Low</option>
+      <option>Medium</option>
+      <option>High</option>
+    </select>
+    <button id="addBtn">Add Mission</button>
+  </div>
+</section>
+
+<section class="toolbar">
+  <input id="searchInput" placeholder="Search missions...">
+  <div class="filters">
+    <button class="filter active" data-filter="all">All</button>
+    <button class="filter" data-filter="pending">Pending</button>
+    <button class="filter" data-filter="completed">Completed</button>
+    <button class="filter" data-filter="high">High</button>
+  </div>
+</section>
+
+<section id="taskList" class="task-grid"></section>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
